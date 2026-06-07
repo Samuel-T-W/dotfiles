@@ -145,6 +145,8 @@ Create these two files:
 ```bash
 #!/bin/bash
 set -e
+# ~/.claude is a root-owned named-volume mount on first build; take ownership so we can write to it.
+sudo chown -R "$(id -u):$(id -g)" "$HOME/.claude" 2>/dev/null || true
 DOTFILES_REPO="https://github.com/Samuel-T-W/dotfiles.git"
 SKILLS_SOURCE="$HOME/.dotfiles/claude/skills"
 SKILLS_DEST="$HOME/.claude/skills"
